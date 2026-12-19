@@ -206,6 +206,28 @@ npm run build
 npm run lint
 ```
 
+## Screenshots
+
+### dependency map
+
+![dependency map](docs/screenshots/dependency_map.jpeg)
+
+### overview
+
+![overview](docs/screenshots/overview.jpeg)
+
+### risk analysis
+
+![risk analysis](docs/screenshots/risk_analysis.jpeg)
+
+### services
+
+![services](docs/screenshots/services.jpeg)
+
+### tests
+
+![tests](docs/screenshots/tests.jpeg)
+
 ## AI Development Experience
 
 CodeZero by Frigga Labs was used during development.
@@ -240,3 +262,4 @@ CodeZero was not responsible for generating the entire application.
 Abhinav Pulidindi
 
 Developed as a practical software development assessment for Frigga Cloud Labs.
+
