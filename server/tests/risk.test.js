@@ -73,3 +73,15 @@ test("Risk score never exceeds 100", () => {
   );
   assert.equal(result.score, 100);
 });
+
+test("Handles duplicate dependency entries", () => {
+  const graph = [
+    { _id: "A", dependencies: [] },
+    { _id: "B", dependencies: ["A", "A"] }
+  ];
+
+  const affected = getImpact("A", graph);
+
+  assert.equal(affected.length, 1);
+  assert.equal(affected[0]._id, "B");
+});

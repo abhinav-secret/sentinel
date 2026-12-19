@@ -133,3 +133,20 @@ test("Complete REST API workflow", async t => {
     await request(app).get(`/api/incidents/${incident._id}`).expect(404);
   });
 });
+
+test("Risk analysis rejects an absent request body", async () => {
+  const res = await request(app)
+    .post("/api/risk-analysis")
+    .expect(400);
+
+  assert.equal(typeof res.body.error, "string");
+});
+
+test("Risk analysis rejects a missing deployment ID", async () => {
+  const res = await request(app)
+    .post("/api/risk-analysis")
+    .send({})
+    .expect(400);
+
+  assert.equal(typeof res.body.error, "string");
+});

@@ -137,6 +137,13 @@ app.get("/api/services/:id/impact", async (req, res) => {
 });
 
 app.post("/api/risk-analysis", async (req, res) => {
+  if (!req.body ||
+      typeof req.body !== "object" ||
+      Array.isArray(req.body) ||
+      !req.body.deploymentId) {
+    fail(400, "deploymentId is required");
+  }
+
   const deployment = await find(Deployment, req.body.deploymentId);
   const service = await find(Service, deployment.service);
 
@@ -181,3 +188,4 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
