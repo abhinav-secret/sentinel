@@ -6,6 +6,7 @@ const port = process.env.PORT || 5000;
 
 try {
   await mongoose.connect(process.env.MONGODB_URI);
+  await Promise.all(Object.values(mongoose.models).map(Model => Model.init()));
   console.log("MongoDB connected");
 
   app.listen(port, "127.0.0.1", () => {
@@ -15,3 +16,4 @@ try {
   console.error("Startup failed:", error.message);
   process.exit(1);
 }
+

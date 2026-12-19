@@ -7,6 +7,7 @@ import app from "../src/app.js";
 before(async () => {
   const dbName = `sentinel_test_${Date.now()}`;
   await mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`);
+  await Promise.all(Object.values(mongoose.models).map(Model => Model.init()));
 });
 
 after(async () => {
@@ -150,3 +151,4 @@ test("Risk analysis rejects a missing deployment ID", async () => {
 
   assert.equal(typeof res.body.error, "string");
 });
+
