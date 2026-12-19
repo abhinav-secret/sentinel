@@ -189,10 +189,10 @@ npm test
 
 Verified automated test results:
 
-- 8 risk engine and graph traversal tests
-- 16 REST API integration subtests
+- 9 risk engine and graph traversal tests
+- 18 REST API test cases, including 16 workflow subtests
 - 1 complete REST API workflow test
-- 25 passed, 0 failed
+- 28 passed, 0 failed
 
 Tests cover cyclic dependencies, downstream impact, missing test results, invalid IDs, duplicate services, negative test counts, reference validation, deletion protection and incident-based risk recalculation.
 
@@ -248,6 +248,29 @@ The implementation attempt encountered repository registration restrictions and 
 
 CodeZero was not responsible for generating the entire application.
 
+
+### Activity 3 — Dependency Traversal Review
+
+- Tool: CodeZero with Codex as the AI provider.
+- Task: Review the dependency traversal algorithm and existing tests.
+- Contribution: CodeZero confirmed cycle handling, isolated-service behavior and shared-path deduplication. It identified missing coverage for repeated dependency entries.
+- Independent verification: Added a duplicate-edge regression test and executed the test suite locally.
+- Outcome: Test coverage expanded from 25 to 26 test entries.
+
+### Activity 4 — API Validation and Debugging
+
+- Tool: CodeZero with Codex as the AI provider.
+- Task: Review Express request validation and identify uncovered edge cases.
+- Contribution: CodeZero identified that POST /api/risk-analysis could return HTTP 500 when the request body was absent.
+- Independent verification: Added two regression tests and reproduced the bug. The suite reported 27 passing tests and one failure.
+- Fix: Added explicit request-body and deployment ID validation to return HTTP 400 for invalid input.
+- Outcome: All 28 test entries passed after the fix.
+- Git commit: 6b01ec8
+
+### Final Development Outcome
+
+The AI suggestions were reviewed, implemented selectively and verified using automated tests against a real MongoDB database. The final test suite reported 28 passing test entries and zero failures.
+
 ## Known Limitations
 
 - Designed as a local single-user demonstration, without authentication or role-based access control.
@@ -262,4 +285,5 @@ CodeZero was not responsible for generating the entire application.
 Abhinav Pulidindi
 
 Developed as a practical software development assessment for Frigga Cloud Labs.
+
 
